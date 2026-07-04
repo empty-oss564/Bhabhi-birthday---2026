@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday, Bhabhi 🎂</title>
+
+<!-- ============================================================
+     FONTS — a jeweled serif for display type, a soft sans for
+     supporting text. Loaded from Google Fonts.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Marcellus&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       AMBIENT CANVAS LAYERS
+       One canvas is used as a full-viewport particle engine that
+       renders stars, magic dust, fireworks and confetti. Keeping it
+       to a single canvas keeps the animation smooth (60fps target).
+       ============================================================ -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Soft radial light rays behind everything -->
+  <div class="light-rays" aria-hidden="true"></div>
+
+  <!-- Floating hearts + golden sparkles (pure CSS, looping forever) -->
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <!-- Falling rose petals layer -->
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Balloons layer -->
+  <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       STAGE 1 — THE DARK CURTAIN
+       A velvet-black overlay with a single invitation. Tapping it
+       is the user gesture that unlocks audio + starts the show.
+       ============================================================ -->
+  <section id="curtain" class="curtain">
+    <div class="curtain-inner">
+      <p class="curtain-eyebrow">a little something for</p>
+      <h1 class="curtain-name">Bhabhi</h1>
+      <button id="beginBtn" class="begin-btn">
+        <span>✦ Begin the Magic ✦</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 2 — THE GIFT BOX
+       ============================================================ -->
+  <section id="giftStage" class="stage gift-stage">
+    <p class="hint" id="giftHint">tap the box, jaanu</p>
+    <div class="gift" id="giftBox">
+      <div class="gift-glow"></div>
+      <div class="gift-lid">
+        <div class="ribbon-v"></div>
+        <div class="bow">
+          <span></span><span></span>
+          <div class="bow-knot"></div>
+        </div>
+      </div>
+      <div class="gift-lid-back"></div>
+      <div class="gift-box-body">
+        <div class="ribbon-v"></div>
+      </div>
+      <div class="burst" id="giftBurst"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STAGE 3 — THE CELEBRATION
+       Cake, title, date, and floating memory frames.
+       ============================================================ -->
+  <section id="celebrateStage" class="stage celebrate-stage">
+
+    <!-- Glassmorphism memory frames — replace the placeholders later -->
+    <div class="photo-frames" id="photoFrames">
+      <figure class="frame frame-1">
+        <div class="frame-inner">
+          <div class="frame-placeholder">📷<span>your photo</span></div>
+        </div>
+        <figcaption>forever cherished</figcaption>
+      </figure>
+      <figure class="frame frame-2">
+        <div class="frame-inner">
+          <div class="frame-placeholder">📷<span>your photo</span></div>
+        </div>
+        <figcaption>the sweetest bhabhi</figcaption>
+      </figure>
+      <figure class="frame frame-3">
+        <div class="frame-inner">
+          <div class="frame-placeholder">📷<span>your photo</span></div>
+        </div>
+        <figcaption>always shining</figcaption>
+      </figure>
+    </div>
+
+    <!-- The cake -->
+    <div class="cake-wrap" id="cakeWrap">
+      <div class="cake">
+        <div class="plate"></div>
+        <div class="cake-shadow"></div>
+        <div class="tier tier-3">
+          <div class="frosting-drip"></div>
+        </div>
+        <div class="tier tier-2">
+          <div class="frosting-drip"></div>
+        </div>
+        <div class="tier tier-1">
+          <div class="frosting-drip"></div>
+        </div>
+        <div class="candles" id="candles">
+          <div class="candle"><i class="flame"></i></div>
+          <div class="candle"><i class="flame"></i></div>
+          <div class="candle"><i class="flame"></i></div>
+          <div class="candle"><i class="flame"></i></div>
+          <div class="candle"><i class="flame"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The reveal text -->
+    <div class="title-wrap">
+      <h2 class="birthday-title" id="birthdayTitle">
+        <span class="glow-word">🎉 Happy Birthday,</span>
+        <span class="glow-word glow-word--accent">Bhabhi! 🎂</span>
+      </h2>
+      <p class="birthday-date" id="birthdayDate">5<span class="date-dot">·</span>July<span class="date-dot">·</span>2026</p>
+      <p class="birthday-sub">wishing you a year as radiant as you are</p>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       MUSIC — placeholder <audio>. Replace src with your own file,
+       e.g. src="music/your-song.mp3", or point it at a hosted URL.
+       ============================================================ -->
+  <audio id="bgMusic" loop preload="auto">
+    <!-- 🎵 PLACEHOLDER: put your birthday song here -->
+    <source src="music/birthday-song-placeholder.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="muteBtn" class="mute-btn" aria-label="Toggle music">🔈</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
